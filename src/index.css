@@ -2,11 +2,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* Ivory/Pink/Gold Color Palette */
-  --color-brand-plum: #b89645;
-  --color-brand-lavender: #f0b9c3;
-  --color-brand-rose: #f8dbdf;
-  --color-brand-blush: #fffff4;
+  /* White & Lavender Color Palette */
+  --color-brand-plum: #7e5fae;
+  --color-brand-lavender: #c9b6e4;
+  --color-brand-rose: #ece4f7;
+  --color-brand-blush: #fdfcff;
 
   --font-serif: "Cormorant Garamond", serif;
   --font-display: "Great Vibes", cursive;
@@ -40,6 +40,19 @@ img {
   background: rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+}
+
+/* Gentle breeze on the calla lily accents */
+@keyframes lily-sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.4deg); }
+}
+.lily-sway {
+  transform-origin: 50% 100%;
+  animation: lily-sway 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lily-sway { animation: none; }
 }
 
 .writing-mode-vertical {

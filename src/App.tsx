@@ -23,7 +23,7 @@ export default function App() {
 
   let eventLabel = 'Our Wedding Celebration';
 
-  const weddingDate = new Date('2026-12-03T10:10:00');
+  const weddingDate = new Date('2027-05-17T18:00:00');
 
   useEffect(() => {
     if (isAdminRoute()) return;
@@ -41,7 +41,7 @@ export default function App() {
 
   const ensureAudio = useCallback(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio('/Dreams Come True - Dylan Carwyn Romantic Wedding Song 2025 (Lyrics) - Dazzling Tunes (128k).mp3');
+      audioRef.current = new Audio(encodeURI('/Love Story (Fast Piano Ver.).mp3'));
       audioRef.current.loop = true;
       audioRef.current.volume = 0.3;
       audioRef.current.preload = 'none';

@@ -11,6 +11,7 @@ import { RSVPForm } from './RSVPForm';
 import { WishesSection } from './WishesSection';
 import { InviteeBanner } from './InviteeBanner';
 import { DeferredMount } from './DeferredMount';
+import { BottomCornerLily } from './LilyAccent';
 
 interface InvitationContentProps {
   active: boolean;
@@ -45,7 +46,7 @@ export function InvitationContent({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.5, duration: 0.6 }}
         onClick={onToggleMusic}
-        className="fixed top-6 right-6 z-50 w-12 sm:w-14 h-12 sm:h-14 bg-white/70 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(176,137,104,0.15)] flex items-center justify-center border border-brand-lavender/50 text-brand-plum hover:scale-105 transition-all duration-300"
+        className="fixed top-6 right-6 z-50 w-12 sm:w-14 h-12 sm:h-14 bg-white/70 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(126,95,174,0.15)] flex items-center justify-center border border-brand-lavender/50 text-brand-plum hover:scale-105 transition-all duration-300"
       >
         {isMusicPlaying ? (
           <Music className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -73,13 +74,21 @@ export function InvitationContent({
               className="w-full h-full object-cover object-top sm:object-center sepia contrast-125" 
             />
           </div>
-          <CoupleDetails />
+          {/* Calla lilies tucked into the bottom corners */}
+          <BottomCornerLily variant="pair" side="left" sizeClassName="w-14 sm:w-24 lg:w-32" />
+          <BottomCornerLily variant="single" side="right" sizeClassName="w-16 sm:w-28 lg:w-40" delay={0.2} />
+          <div className="relative z-10">
+            <CoupleDetails />
+          </div>
         </div>
       </DeferredMount>
 
       <DeferredMount active={active} delay={180} minHeight="40vh">
         <div className="py-24 sm:py-32 bg-white relative overflow-hidden">
-          <CeremonyDetails event={eventParam} />
+          <BottomCornerLily variant="single" side="right" sizeClassName="w-16 sm:w-28 lg:w-44" />
+          <div className="relative z-10">
+            <CeremonyDetails event={eventParam} />
+          </div>
         </div>
       </DeferredMount>
 
@@ -108,32 +117,45 @@ export function InvitationContent({
           <div className="relative z-10">
             <Countdown targetDate={weddingDate} />
           </div>
+          <BottomCornerLily variant="pair" side="left" sizeClassName="w-14 sm:w-24 lg:w-32" />
+          <BottomCornerLily variant="single" side="right" sizeClassName="w-16 sm:w-28 lg:w-40" delay={0.2} />
         </div>
       </DeferredMount>
 
       <DeferredMount active={active} delay={420} minHeight="30vh">
         <div className="py-24 sm:py-32 bg-brand-blush relative overflow-hidden">
-          <RSVPForm inviteeName={fullInviteeName} eventName={eventLabel} />
+          <div className="relative z-10">
+            <RSVPForm inviteeName={fullInviteeName} eventName={eventLabel} />
+          </div>
         </div>
       </DeferredMount>
 
       <DeferredMount active={active} delay={480} minHeight="30vh">
         <div className="py-24 sm:py-32 bg-gradient-to-b from-brand-blush to-white relative mt-10 overflow-hidden">
-          <WishesSection inviteeName={fullInviteeName} />
+          {/* One soft lily watermark as the section background */}
+          <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex items-end justify-center gap-6 sm:gap-16 opacity-[0.07]">
+            <img src="/images/calla-lily-pair.png" alt="" loading="lazy" className="h-[70%] w-auto max-w-none" />
+            <img src="/images/calla-lily-single.png" alt="" loading="lazy" className="h-[62%] w-auto max-w-none" />
+          </div>
+          <div className="relative z-10">
+            <WishesSection inviteeName={fullInviteeName} />
+          </div>
         </div>
       </DeferredMount>
 
       <DeferredMount active={active} delay={520}>
         <footer className="py-12 bg-white border-t border-brand-lavender/20 text-center relative overflow-hidden mt-10">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-lavender/10 blur-[80px] rounded-full pointer-events-none" />
-          <Heart className="w-6 h-6 mx-auto mb-6 text-brand-plum fill-brand-lavender/20" />
-          <p className="font-names text-4xl sm:text-5xl text-stone-800 mb-2">Dananjaya & Piyumi</p>
+          <BottomCornerLily variant="pair" side="left" className="hidden sm:block" sizeClassName="w-20 lg:w-24" />
+          <BottomCornerLily variant="single" side="right" className="hidden sm:block" sizeClassName="w-24 lg:w-28" delay={0.15} />
+          <Heart className="relative w-6 h-6 mx-auto mb-6 text-brand-plum fill-brand-lavender/20" />
+          <p className="relative font-names text-4xl sm:text-5xl text-stone-800 mb-2">Akila & Sanduni</p>
           <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.4em] font-sans text-stone-400 font-semibold block mb-8">
-            December 3, 2026
+            May 17, 2027
           </span>
           <p className="text-stone-400 text-xs mt-2 font-sans tracking-wider px-6">
             Want a beautiful wedding website like this? Create yours with{' '}
-            <a target="_blank" rel="noreferrer" className="text-brand-plum font-semibold hover:text-[#D4AF37] underline underline-offset-2 transition-colors" href="https://wa.me/94707819074">invitemint</a>
+            <a target="_blank" rel="noreferrer" className="text-brand-plum font-semibold hover:text-[#6a4c9c] underline underline-offset-2 transition-colors" href="https://wa.me/94707819074">invitemint</a>
           </p>
         </footer>
       </DeferredMount>

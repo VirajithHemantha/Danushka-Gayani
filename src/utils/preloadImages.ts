@@ -17,9 +17,5 @@ export function preloadImages(urls: string[]): Promise<void> {
 }
 
 export const INVITATION_IMAGE_URLS = [
-  '/IMG_6940.JPG.jpeg',
-  '/IMG_6941.JPG.jpeg',
-  '/IMG_6942.JPG.jpeg',
-  '/IMG_6945.JPG.jpeg',
-  '/ivory_satin_bow-removebg-preview.png',
+  '/Lavender_Monogram_Wax_Seal_Envelope-removebg-preview.png',
 ] as const;

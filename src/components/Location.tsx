@@ -10,11 +10,12 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
   const venues = [
     {
       id: 'wedding',
-      name: "Pharo Hotel",
-      city: "Nittambuwa",
+      name: "Hotel Green Court",
+      hall: "Dukes Lounge",
+      city: "610 Galawila Rd, Homagama",
       quote: `"A serene and elegant setting where we will celebrate our Poruwa ceremony and wedding with joy and laughter."`,
-      liveLocationUrl: "https://maps.app.goo.gl/CFjLwuRFHVszwEF77",
-      imageUrl: "/images/pharo-hotel.png",
+      liveLocationUrl: "https://maps.app.goo.gl/7BFLMMTePfPgAyYL6",
+      imageUrl: "/images/hotel-green-court.jpg",
       label: "The Venue"
     }
   ];
@@ -38,7 +39,7 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                 transition={{ duration: 1.2, ease: "easeOut" }}
                 className={`w-full lg:w-[45%] flex z-20 ${isReversed ? 'lg:-translate-x-12' : 'lg:translate-x-12'}`}
               >
-                <div className="w-full h-full bg-white/90 backdrop-blur-2xl p-10 sm:p-14 lg:p-16 rounded-[2.5rem] shadow-[0_30px_60px_rgba(176,137,104,0.15)] border border-brand-lavender/30 relative overflow-hidden group flex flex-col justify-center">
+                <div className="w-full h-full bg-white/90 backdrop-blur-2xl p-10 sm:p-14 lg:p-16 rounded-[2.5rem] shadow-[0_30px_60px_rgba(126,95,174,0.15)] border border-brand-lavender/30 relative overflow-hidden group flex flex-col justify-center">
                   
                   {/* Elegant top border gradient */}
                   <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-rose via-brand-lavender to-brand-plum" />
@@ -64,6 +65,7 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                       </div>
                       <div>
                         <p className="text-2xl font-serif text-stone-800 mb-1">{venue.name}</p>
+                        <p className="font-serif italic text-lg text-brand-plum mb-2">{venue.hall}</p>
                         <p className="text-[11px] uppercase tracking-[0.2em] font-medium text-stone-400 leading-relaxed mb-6">{venue.city}</p>
                         
                         <p className="text-stone-500/90 italic font-serif text-lg leading-relaxed max-w-sm mb-10 pl-4 border-l-[1.5px] border-brand-lavender/40">
@@ -74,9 +76,9 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                           href={venue.liveLocationUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-3 bg-stone-800 text-brand-rose px-8 py-4 rounded-full font-sans tracking-[0.2em] text-xs uppercase hover:bg-stone-900 hover:shadow-[0_10px_20px_rgba(0,0,0,0.2)] transition-all duration-300 active:scale-95 group/btn"
+                          className="inline-flex items-center gap-3 bg-brand-plum text-white px-8 py-4 rounded-full font-sans tracking-[0.2em] text-xs uppercase hover:bg-[#6a4c9c] hover:shadow-[0_10px_20px_rgba(0,0,0,0.2)] transition-all duration-300 active:scale-95 group/btn"
                         >
-                          <Navigation className="w-4 h-4 text-brand-plum group-hover/btn:rotate-45 transition-transform duration-300" />
+                          <Navigation className="w-4 h-4 text-white group-hover/btn:rotate-45 transition-transform duration-300" />
                           Open Live Location
                         </a>
                       </div>
@@ -105,7 +107,7 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                   <img
                     src={venue.imageUrl}
                     alt={`${venue.name} Location`}
-                    className="absolute inset-0 w-full h-full object-cover object-[center_65%] transition-transform duration-[2s] ease-in-out group-hover/map:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover object-[center_45%] transition-transform duration-[2s] ease-in-out group-hover/map:scale-105"
                   />
 
                   {/* Decorative Location Pin Overlay */}
