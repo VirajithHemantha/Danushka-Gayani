@@ -1,6 +1,8 @@
-// Paste your Apps Script Web App URL here (Deploy > Manage deployments > Web app URL),
-// or set VITE_GOOGLE_APPS_SCRIPT_URL in .env / Vercel environment variables.
-const FALLBACK_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmszCvgFMPR8Yhq6kPTMfmDGl3cOsHohn7yW2e3X3hkn8dw1igwtOmkal__YiaaSVwEg/exec';
+// Not connected: RSVPs and wishes stay in the guest's browser only.
+// To connect a Google Sheet, paste the Apps Script Web App URL here
+// (Deploy > Manage deployments > Web app URL), or set VITE_GOOGLE_APPS_SCRIPT_URL
+// in .env / Vercel environment variables. See google-apps-script/SETUP.md.
+const FALLBACK_SCRIPT_URL = '';
 
 export const GOOGLE_SCRIPT_URL: string =
   import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || FALLBACK_SCRIPT_URL;
@@ -13,7 +15,11 @@ export interface SheetWish {
 
 // Apps Script does not send CORS headers on POST, so the response is opaque and we can only detect network errors.
 export const submitToSheet = async (sheet: 'RSVP' | 'WISH', fields: Record<string, string>) => {
-  if (!GOOGLE_SCRIPT_URL) throw new Error('Google Apps Script URL is not configured');
+  // Demo mode: pretend it was sent so the form still shows its thank-you state.
+  if (!GOOGLE_SCRIPT_URL) {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    return;
+  }
 
   const payload = new FormData();
   payload.append('sheet', sheet);

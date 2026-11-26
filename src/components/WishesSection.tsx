@@ -115,30 +115,30 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ inviteeName = '' }
 
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="text-center mb-10">
-              <p className="text-stone-500 font-serif italic text-lg leading-relaxed max-w-lg mx-auto">
+              <p className="text-stone-700 font-serif italic text-lg leading-relaxed max-w-lg mx-auto">
                 Leave a little note or a piece of advice for our journey ahead.
               </p>
             </div>
 
             <div className="space-y-6">
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2 text-left">Your Name</label>
+                <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-700 mb-3 ml-2 text-left">Your Name</label>
                 <input
                   required
                   type="text"
                   placeholder="E.g., Uncle John"
-                  className="w-full bg-white/80 px-6 py-4 rounded-full border border-stone-200/60 focus:ring-2 focus:ring-brand-lavender/30 focus:border-brand-plum/40 outline-none transition-all duration-300 font-serif italic text-lg shadow-inner placeholder:text-stone-300 text-stone-700"
+                  className="w-full bg-white/80 px-6 py-4 rounded-full border border-stone-200/60 focus:ring-2 focus:ring-brand-lavender/30 focus:border-brand-plum/40 outline-none transition-all duration-300 font-serif italic text-lg shadow-inner placeholder:text-stone-300 text-stone-800"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 />
               </div>
               
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2 text-left">Your Message</label>
+                <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-700 mb-3 ml-2 text-left">Your Message</label>
                 <textarea
                   required
                   placeholder="Wishing you a lifetime of happiness..."
-                  className="w-full bg-white/80 px-6 py-5 rounded-[2rem] border border-stone-200/60 focus:ring-2 focus:ring-brand-lavender/30 focus:border-brand-plum/40 outline-none transition-all duration-300 h-36 resize-none font-serif italic text-lg shadow-inner placeholder:text-stone-300 text-stone-700"
+                  className="w-full bg-white/80 px-6 py-5 rounded-[2rem] border border-stone-200/60 focus:ring-2 focus:ring-brand-lavender/30 focus:border-brand-plum/40 outline-none transition-all duration-300 h-36 resize-none font-serif italic text-lg shadow-inner placeholder:text-stone-300 text-stone-800"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 />
@@ -178,11 +178,11 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ inviteeName = '' }
                 <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-brand-plum/20 to-brand-lavender/40 group-hover:from-brand-plum group-hover:to-brand-lavender transition-all duration-500" />
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 sm:gap-4 mb-4">
                   <h4 className="font-display text-2xl text-stone-800 tracking-tight pl-2">{wish.name}</h4>
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-stone-400 font-bold bg-white/60 px-3 py-1 rounded-full border border-stone-100/50">
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-stone-600 font-bold bg-white/60 px-3 py-1 rounded-full border border-stone-100/50">
                     {wish.createdAt ? getRelativeTime(wish.createdAt) : 'just now'}
                   </span>
                 </div>
-                <p className="text-stone-600 font-serif italic text-lg sm:text-lg leading-relaxed pl-2">
+                <p className="text-stone-800 font-serif italic text-lg sm:text-lg leading-relaxed pl-2">
                   "{wish.message}"
                 </p>
               </motion.div>

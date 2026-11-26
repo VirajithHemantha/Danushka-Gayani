@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Sparkles, Heart } from 'lucide-react';
 import { FloatingPetals } from './FloatingPetals';
+import { WEDDING } from '../config/wedding';
 
 interface HeroProps {
   event?: string | null;
@@ -91,11 +92,19 @@ export const Hero: React.FC<HeroProps> = ({ event = 'both', inviteeName }) => {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] sm:w-[125%] h-[150%] sm:h-[160%] bg-gradient-radial from-white/95 via-white/85 to-transparent blur-[40px] sm:blur-[70px] rounded-full pointer-events-none" />
 
             <h1 className="relative text-4xl sm:text-[5.5rem] lg:text-[7.5rem] font-names text-[#9b7fcf] font-normal leading-normal sm:leading-[0.85] drop-shadow-[0_4px_16px_rgba(255,255,255,0.9)] tracking-normal sm:tracking-tight overflow-visible py-2">
-              AKILA <br className="sm:hidden" />
+              {WEDDING.groom.firstName.toUpperCase()} <br className="sm:hidden" />
               <span className="text-[#9b7fcf] font-normal mx-2 sm:mx-6 text-3xl sm:text-[4.5rem] lg:text-[6rem] inline-block -translate-y-1 sm:-translate-y-6 drop-shadow-[0_4px_12px_rgba(126,95,174,0.3)]">&</span>
               <br className="sm:hidden" />
-              SANDUNI
+              {WEDDING.bride.firstName.toUpperCase()}
             </h1>
+          </div>
+
+          <div className="flex items-center justify-center gap-4 sm:gap-6 mb-8 sm:mb-10 -mt-2 sm:-mt-4">
+            <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-brand-plum/60" />
+            <span className="font-serif text-lg sm:text-2xl tracking-[0.3em] sm:tracking-[0.4em] text-stone-800 font-semibold drop-shadow-[0_2px_8px_rgba(255,255,255,0.9)]">
+              {WEDDING.dateText.dotted}
+            </span>
+            <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-brand-plum/60" />
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mb-12 sm:mb-16 relative z-10 bg-white/80 sm:bg-white/60 px-8 py-4 sm:py-3 rounded-full backdrop-blur-md border border-brand-plum/30 shadow-[0_10px_30px_rgba(126,95,174,0.15)]">
@@ -116,7 +125,7 @@ export const Hero: React.FC<HeroProps> = ({ event = 'both', inviteeName }) => {
         <div className="w-[1px] h-28 bg-gradient-to-b from-transparent via-brand-plum to-transparent" />
         <div className="bg-brand-plum/90 backdrop-blur-md px-2.5 py-6 rounded-full border border-brand-plum/40 shadow-xl">
           <p className="writing-mode-vertical text-[11px] uppercase tracking-[0.7em] text-white font-bold font-sans">
-            Hotel Green Court • Homagama
+            {WEDDING.venue.name} • {WEDDING.venue.city}
           </p>
         </div>
         <div className="w-[1px] h-28 bg-gradient-to-t from-transparent via-brand-plum to-transparent" />
@@ -126,7 +135,7 @@ export const Hero: React.FC<HeroProps> = ({ event = 'both', inviteeName }) => {
         <div className="w-[1px] h-28 bg-gradient-to-b from-transparent via-brand-plum to-transparent" />
         <div className="bg-brand-plum/90 backdrop-blur-md px-2.5 py-6 rounded-full border border-brand-plum/40 shadow-xl">
           <p className="writing-mode-vertical text-[11px] uppercase tracking-[0.7em] text-white font-bold font-sans rotate-180">
-            Save the Date • May 2027
+            Save the Date • {WEDDING.dateText.month} {WEDDING.dateText.year}
           </p>
         </div>
         <div className="w-[1px] h-28 bg-gradient-to-t from-transparent via-brand-plum to-transparent" />

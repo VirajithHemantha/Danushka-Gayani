@@ -7,6 +7,7 @@ import { InvitationContent } from './components/InvitationContent';
 import { Admin } from './components/Admin';
 import { INVITATION_IMAGE_URLS, preloadImages } from './utils/preloadImages';
 import { getInviteeFromLocation } from './utils/guest';
+import { WEDDING } from './config/wedding';
 
 const isAdminRoute = () => window.location.pathname === '/admin';
 
@@ -23,7 +24,7 @@ export default function App() {
 
   let eventLabel = 'Our Wedding Celebration';
 
-  const weddingDate = new Date('2027-05-17T18:00:00');
+  const weddingDate = WEDDING.date;
 
   useEffect(() => {
     if (isAdminRoute()) return;

@@ -17,5 +17,5 @@ export function preloadImages(urls: string[]): Promise<void> {
 }
 
 export const INVITATION_IMAGE_URLS = [
-  '/Lavender_Monogram_Wax_Seal_Envelope-removebg-preview.png',
+  '/Gemini_Generated_Image_17nkk917nkk917nk-removebg-preview.png',
 ] as const;

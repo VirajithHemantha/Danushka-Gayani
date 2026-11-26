@@ -1,6 +1,8 @@
+import { WEDDING } from '../config/wedding';
+
 export const COUPLE = {
-  groom: 'Akila',
-  bride: 'Sanduni',
+  groom: WEDDING.groom.firstName,
+  bride: WEDDING.bride.firstName,
 } as const;
 
 export const GUEST_PREFIXES = ['Mr.', 'Mrs.', 'Miss', 'Mr. & Mrs.', 'Family', 'Dear'] as const;

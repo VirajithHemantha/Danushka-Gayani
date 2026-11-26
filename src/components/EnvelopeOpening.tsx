@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { WEDDING, COUPLE_NAMES } from '../config/wedding';
 
 interface EnvelopeOpeningProps {
   key?: React.Key;
@@ -9,7 +10,7 @@ interface EnvelopeOpeningProps {
 }
 
 const INTRO_VIDEO = '/gemini_generated_video_a462a0c6.mp4';
-const ENVELOPE_IMAGE = '/Lavender_Monogram_Wax_Seal_Envelope-removebg-preview.png';
+const ENVELOPE_IMAGE = '/Gemini_Generated_Image_17nkk917nkk917nk-removebg-preview.png';
 
 export function EnvelopeOpening({ onComplete, onMusicStart, readyToTransition = true }: EnvelopeOpeningProps) {
   const [opened, setOpened] = useState(false);
@@ -183,8 +184,8 @@ export function EnvelopeOpening({ onComplete, onMusicStart, readyToTransition = 
         <div className="intro-veil" />
 
         <div className="intro-content">
-          <h1 className="intro-title">Akila &amp; Sanduni</h1>
-          <p className="intro-date">17 · 05 · 2027</p>
+          <h1 className="intro-title">{COUPLE_NAMES}</h1>
+          <p className="intro-date">{WEDDING.dateText.dotted}</p>
 
           <button type="button" className="intro-envelope" onClick={open} aria-label="Open the invitation">
             <img src={ENVELOPE_IMAGE} alt="Lavender wax-sealed envelope" loading="eager" />

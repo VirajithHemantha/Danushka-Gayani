@@ -1,73 +1,94 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { Sparkles, Heart } from 'lucide-react';
+import { motion, type Variants } from 'motion/react';
+import { WEDDING } from '../config/wedding';
+import { Ornament } from './Ornament';
 
-export const CoupleDetails: React.FC = () => {
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// The groom arrives first; the bride follows once his details have settled.
+const STEP = { groom: 0, bride: 1.3 };
+
+const slideIn = (from: 'left' | 'right', delay: number): Variants => ({
+  hidden: { opacity: 0, x: from === 'left' ? -60 : 60 },
+  show: { opacity: 1, x: 0, transition: { duration: 1.2, ease: EASE, delay } },
+});
+
+const fadeUp = (delay: number): Variants => ({
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE, delay } },
+});
+
+interface PersonProps {
+  side: 'left' | 'right';
+  role: string;
+  relation: string;
+  person: { firstName: string; fullName: string; parents: string };
+  delay: number;
+}
+
+const Person: React.FC<PersonProps> = ({ side, role, relation, person, delay }) => {
+  const isLeft = side === 'left';
+  const align = isLeft ? 'lg:items-end lg:text-right' : 'lg:items-start lg:text-left';
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-      {/* Decorative ambient background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-radial from-brand-lavender/15 to-transparent rounded-full blur-[100px] pointer-events-none z-0" />
+    <motion.div
+      variants={slideIn(side, delay)}
+      className={`relative flex flex-col items-center text-center ${align} py-6 lg:py-10`}
+    >
 
-      <div className="text-center mb-16 sm:mb-24 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-        >
-          <div className="inline-flex items-center gap-4 mb-6 mt-4">
-            <div className="w-12 sm:w-20 h-[1px] bg-gradient-to-r from-transparent to-brand-plum/60" />
-            <span className="text-brand-plum uppercase tracking-[0.5em] text-[11px] font-semibold font-sans drop-shadow-sm">The Protagonists</span>
-            <div className="w-12 sm:w-20 h-[1px] bg-gradient-to-l from-transparent to-brand-plum/60" />
-          </div>
-          <h2 className="text-5xl sm:text-7xl font-names text-stone-800 tracking-tight drop-shadow-sm">
-            Akila <span className="text-brand-plum font-light mx-2">&</span> Sanduni
-          </h2>
-        </motion.div>
-      </div>
+      <motion.div variants={fadeUp(delay + 0.3)} className={`relative flex items-center gap-3 mb-5 ${isLeft ? 'lg:flex-row-reverse' : ''}`}>
+        <span className="h-px w-10 bg-brand-plum/40" />
+        <span className="text-brand-plum uppercase tracking-[0.5em] text-[10px] sm:text-[11px] font-semibold">{role}</span>
+        <span className="h-px w-10 bg-brand-plum/40 lg:hidden" />
+      </motion.div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-8 relative z-10">
-        {/* Groom Details (Left on Desktop, Bottom on Mobile) */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-          className="text-center lg:text-right flex-1 lg:pr-10 order-4 lg:order-1"
-        >
-          <div className="mb-4 flex flex-col items-center lg:items-end">
-            <span className="text-brand-plum uppercase tracking-[0.4em] text-[10px] font-bold mb-3 block">The Groom</span>
-            <h3 className="text-4xl sm:text-5xl font-names text-stone-800 mb-2 drop-shadow-sm">Akila Lahiru Jayathilaka</h3>
-            <p className="text-stone-700 font-century text-xs mb-2"></p>
-            <p className="text-stone-500/90 font-serif italic text-base sm:text-lg">Son of Mr. Jayathilaka & Mrs. Jayawardena</p>
-          </div>
-          <div className="hidden lg:flex justify-end mt-8">
-            <Heart className="w-6 h-6 text-brand-lavender/60 fill-brand-lavender/20 transform hover:scale-110 transition-transform cursor-pointer" />
-          </div>
-        </motion.div>
+      <motion.h3 variants={fadeUp(delay + 0.45)} className="relative font-display text-6xl sm:text-7xl lg:text-8xl text-stone-800 leading-[1.05]">
+        {person.firstName}
+      </motion.h3>
 
-        {/* Center Couple Image (Arch Design) */}
+      <motion.p variants={fadeUp(delay + 0.6)} className="relative mt-3 font-serif uppercase tracking-[0.22em] text-sm sm:text-base text-stone-800">
+        {person.fullName}
+      </motion.p>
 
+      <motion.div variants={fadeUp(delay + 0.75)} className="relative my-6">
+        <Ornament className="w-32 text-brand-lavender" />
+      </motion.div>
 
-        {/* Bride Details (Right) */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
-          className="text-center lg:text-left flex-1 lg:pl-10 order-2 lg:order-3"
-        >
-          <div className="mb-4 flex flex-col items-center lg:items-start">
-            <span className="text-brand-plum uppercase tracking-[0.4em] text-[10px] font-bold mb-3 block">The Bride</span>
-            <h3 className="text-4xl sm:text-5xl font-names text-stone-800 mb-2 drop-shadow-sm">Sanduni Kaushalya Wijesuriya</h3>
-            <p className="text-stone-700 font-century text-xs mb-2"></p>
-            <p className="text-stone-500/90 font-serif italic text-base sm:text-lg">Daughter of Mr. Wijesuriya & Mrs. Ekanayake</p>
-          </div>
-          <div className="hidden lg:flex justify-start mt-8">
-            <Heart className="w-6 h-6 text-brand-lavender/60 fill-brand-lavender/20 transform hover:scale-110 transition-transform cursor-pointer" />
-          </div>
-        </motion.div>
-      </div>
-    </div>
+      <motion.p variants={fadeUp(delay + 0.9)} className="relative font-serif italic text-base sm:text-lg text-stone-700 leading-relaxed max-w-xs">
+        {relation} of
+        <br />
+        <span className="not-italic text-stone-800">{person.parents}</span>
+      </motion.p>
+    </motion.div>
   );
 };
+
+export const CoupleDetails: React.FC = () => (
+  <div className="max-w-6xl mx-auto px-5 sm:px-6 relative">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="text-center mb-12 sm:mb-16"
+    >
+      <span className="text-brand-plum uppercase tracking-[0.5em] text-[10px] sm:text-[11px] font-semibold">
+        The Happy Couple
+      </span>
+      <h2 className="mt-5 font-display text-5xl sm:text-7xl text-stone-800">Two Hearts, One Story</h2>
+      <p className="mt-5 max-w-xl mx-auto font-serif italic text-lg sm:text-xl text-stone-700 leading-relaxed">
+        With the blessings of our beloved parents, we begin our forever together.
+      </p>
+    </motion.div>
+
+    <motion.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
+      className="grid grid-cols-1 lg:grid-cols-2 items-start gap-10 lg:gap-24"
+    >
+      <Person side="left" role="The Groom" relation="Beloved son" person={WEDDING.groom} delay={STEP.groom} />
+      <Person side="right" role="The Bride" relation="Beloved daughter" person={WEDDING.bride} delay={STEP.bride} />
+    </motion.div>
+  </div>
+);

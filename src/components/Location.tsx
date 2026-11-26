@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { MapPin, Navigation, Compass, Map } from 'lucide-react';
+import { WEDDING } from '../config/wedding';
 
 interface LocationProps {
   event?: string | null;
@@ -10,11 +11,11 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
   const venues = [
     {
       id: 'wedding',
-      name: "Hotel Green Court",
-      hall: "Dukes Lounge",
-      city: "610 Galawila Rd, Homagama",
+      name: WEDDING.venue.name,
+      hall: WEDDING.venue.hall,
+      city: WEDDING.venue.address,
       quote: `"A serene and elegant setting where we will celebrate our Poruwa ceremony and wedding with joy and laughter."`,
-      liveLocationUrl: "https://maps.app.goo.gl/7BFLMMTePfPgAyYL6",
+      liveLocationUrl: WEDDING.venue.mapUrl,
       imageUrl: "/images/hotel-green-court.jpg",
       label: "The Venue"
     }
@@ -66,9 +67,9 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                       <div>
                         <p className="text-2xl font-serif text-stone-800 mb-1">{venue.name}</p>
                         <p className="font-serif italic text-lg text-brand-plum mb-2">{venue.hall}</p>
-                        <p className="text-[11px] uppercase tracking-[0.2em] font-medium text-stone-400 leading-relaxed mb-6">{venue.city}</p>
+                        <p className="text-[11px] uppercase tracking-[0.2em] font-medium text-stone-600 leading-relaxed mb-6">{venue.city}</p>
                         
-                        <p className="text-stone-500/90 italic font-serif text-lg leading-relaxed max-w-sm mb-10 pl-4 border-l-[1.5px] border-brand-lavender/40">
+                        <p className="text-stone-700 italic font-serif text-lg leading-relaxed max-w-sm mb-10 pl-4 border-l-[1.5px] border-brand-lavender/40">
                           {venue.quote}
                         </p>
 
@@ -113,7 +114,7 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                   {/* Decorative Location Pin Overlay */}
                   <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full border border-brand-lavender/30 shadow-lg flex items-center gap-2 pointer-events-none z-30">
                     <Map className="w-4 h-4 text-brand-plum animate-pulse" />
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-stone-600">Live Map</span>
+                    <span className="text-[9px] uppercase tracking-widest font-bold text-stone-800">Live Map</span>
                   </div>
                 </div>
               </motion.div>
