@@ -1,7 +1,7 @@
 // Danushka & Gayani's Google Sheet (see google-apps-script/SETUP.md).
 // VITE_GOOGLE_APPS_SCRIPT_URL in .env / Vercel overrides this if set.
 const FALLBACK_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbwWge_sR1x1oEgE_Ff13Z4GTUkL-M6qwdxPz_cup2C1JVcKMK-EhGWfbOCX3z_ybKFkvw/exec';
+  'https://script.google.com/macros/s/AKfycbwZqkOnLAw-cdDUdeNw1pjCqDLqMKsMylD6AnFEkr54T81RBnAuJvSby5modpWA2pb37w/exec';
 
 export const GOOGLE_SCRIPT_URL: string =
   import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || FALLBACK_SCRIPT_URL;
