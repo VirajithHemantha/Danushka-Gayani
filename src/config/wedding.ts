@@ -4,38 +4,40 @@
  */
 export const WEDDING = {
   groom: {
-    firstName: 'Dinuka',
-    fullName: 'Dinuka Ravindu Senanayake',
-    parents: 'Mr. Ranjith Senanayake & Mrs. Kumari Senanayake',
+    firstName: 'Danushka',
+    fullName: 'Danushka Amarasinghe',
+    parents: 'Mr. Withana Arachchilage Amarasinghe & Mrs. Priyaseeli Kariyawasam',
   },
   bride: {
-    firstName: 'Hiruni',
-    fullName: 'Hiruni Tharushi Gunawardena',
-    parents: 'Mr. Sunil Gunawardena & Mrs. Chandrika Gunawardena',
+    firstName: 'Gayani',
+    fullName: 'Gayani Jayawardana',
+    parents: 'Mr. Gamini Jayawardana (Late) & Mrs. Chandrika Dissanayake (Late)',
   },
 
   /** Local start time of the celebration (drives the countdown). */
-  date: new Date('2027-12-04T18:00:00'),
+  date: new Date('2027-01-27T09:00:00'),
   dateText: {
-    weekday: 'Saturday',
-    day: '04',
-    month: 'December',
+    weekday: 'Wednesday',
+    day: '27',
+    month: 'January',
     year: '2027',
-    long: 'December 4, 2027',
-    dotted: '04 · 12 · 2027',
+    long: 'January 27, 2027',
+    dotted: '27 · 01 · 2027',
   },
 
   venue: {
-    name: 'Hotel Green Court',
-    hall: 'Dukes Lounge',
-    city: 'Homagama',
-    address: '610 Galawila Rd, Homagama',
-    mapUrl: 'https://maps.app.goo.gl/7BFLMMTePfPgAyYL6',
+    name: 'The Pharo',
+    /** Optional: leave empty if there is no hall name. */
+    hall: '',
+    city: 'Nittambuwa',
+    address: '137 Kandy - Colombo Rd, Nittambuwa North 11880',
+    image: '/images/the-pharo.jpg',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+Pharo+Hotel+Nittambuwa',
   },
 
   schedule: [
-    { title: 'Wedding Function', time: '6.00 PM onwards' },
-    { title: 'Poruwa Ceremony', time: '6.30 PM onwards' },
+    { title: 'Wedding Function', time: '9.00 AM onwards' },
+    { title: 'Poruwa Ceremony', time: '10.00 AM onwards' },
   ],
   dressCode: 'Elegant / Formal Attire',
 } as const;

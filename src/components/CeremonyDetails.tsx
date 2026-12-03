@@ -16,7 +16,7 @@ interface Detail {
 }
 
 const DETAILS: Detail[] = [
-  { icon: MapPin, label: 'Venue', title: WEDDING.venue.name, sub: `${WEDDING.venue.hall} · ${WEDDING.venue.city}` },
+  { icon: MapPin, label: 'Venue', title: WEDDING.venue.name, sub: [WEDDING.venue.hall, WEDDING.venue.city].filter(Boolean).join(' · ') },
   { icon: Clock, label: 'Celebration', title: WEDDING.schedule[0].title, sub: WEDDING.schedule[0].time },
   { icon: Heart, label: 'Ceremony', title: WEDDING.schedule[1].title, sub: WEDDING.schedule[1].time },
   { icon: Palette, label: 'Dress Code', title: 'Attire', sub: WEDDING.dressCode },

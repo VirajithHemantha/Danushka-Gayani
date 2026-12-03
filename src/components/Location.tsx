@@ -16,7 +16,7 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
       city: WEDDING.venue.address,
       quote: `"A serene and elegant setting where we will celebrate our Poruwa ceremony and wedding with joy and laughter."`,
       liveLocationUrl: WEDDING.venue.mapUrl,
-      imageUrl: "/images/hotel-green-court.jpg",
+      imageUrl: WEDDING.venue.image,
       label: "The Venue"
     }
   ];
@@ -66,7 +66,7 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                       </div>
                       <div>
                         <p className="text-2xl font-serif text-stone-800 mb-1">{venue.name}</p>
-                        <p className="font-serif italic text-lg text-brand-plum mb-2">{venue.hall}</p>
+                        {venue.hall && <p className="font-serif italic text-lg text-brand-plum mb-2">{venue.hall}</p>}
                         <p className="text-[11px] uppercase tracking-[0.2em] font-medium text-stone-600 leading-relaxed mb-6">{venue.city}</p>
                         
                         <p className="text-stone-700 italic font-serif text-lg leading-relaxed max-w-sm mb-10 pl-4 border-l-[1.5px] border-brand-lavender/40">
@@ -108,7 +108,7 @@ export const Location: React.FC<LocationProps> = ({ event = 'both' }) => {
                   <img
                     src={venue.imageUrl}
                     alt={`${venue.name} Location`}
-                    className="absolute inset-0 w-full h-full object-cover object-[center_45%] transition-transform duration-[2s] ease-in-out group-hover/map:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover object-[center_62%] transition-transform duration-[2s] ease-in-out group-hover/map:scale-105"
                   />
 
                   {/* Decorative Location Pin Overlay */}
