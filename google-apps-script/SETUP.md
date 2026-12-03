@@ -1,6 +1,6 @@
 # Connect RSVP & Wishes to Google Sheets
 
-Spreadsheet: https://docs.google.com/spreadsheets/d/1pl3N0tOkkaJevOhW7JamEmYu0vpwEo0Qd9iRRM4R1pU/edit
+Spreadsheet: https://docs.google.com/spreadsheets/d/1_b6qPqaTwOtpwnJPhljrWD7ZIicPfea2faPe5rHRObs/edit
 
 1. Open the spreadsheet and go to **Extensions > Apps Script**.
 2. Delete everything in `Code.gs` and paste the full contents of `google-apps-script/code.gs`. Click **Save**.

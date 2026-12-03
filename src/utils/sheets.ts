@@ -1,8 +1,7 @@
-// Not connected: RSVPs and wishes stay in the guest's browser only.
-// To connect a Google Sheet, paste the Apps Script Web App URL here
-// (Deploy > Manage deployments > Web app URL), or set VITE_GOOGLE_APPS_SCRIPT_URL
-// in .env / Vercel environment variables. See google-apps-script/SETUP.md.
-const FALLBACK_SCRIPT_URL = '';
+// Danushka & Gayani's Google Sheet (see google-apps-script/SETUP.md).
+// VITE_GOOGLE_APPS_SCRIPT_URL in .env / Vercel overrides this if set.
+const FALLBACK_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwWge_sR1x1oEgE_Ff13Z4GTUkL-M6qwdxPz_cup2C1JVcKMK-EhGWfbOCX3z_ybKFkvw/exec';
 
 export const GOOGLE_SCRIPT_URL: string =
   import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || FALLBACK_SCRIPT_URL;
