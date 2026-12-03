@@ -5,7 +5,7 @@
 export const WEDDING = {
   groom: {
     firstName: 'Danushka',
-    fullName: 'Danushka Amarasinghe',
+    fullName: 'Danushka Withana Arachchi',
     parents: 'Mr. Withana Arachchilage Amarasinghe & Mrs. Priyaseeli Kariyawasam',
   },
   bride: {
